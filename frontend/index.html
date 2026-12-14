@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ResolveDesk | IT Support Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div id="auth-screen" class="auth-screen">
+  <div class="auth-brand">
+    <div class="brand-mark">R</div>
+    <div><strong>ResolveDesk</strong><small>IT SERVICE MANAGEMENT</small></div>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-heading">
+      <span class="eyebrow">SUPPORT WORKSPACE</span>
+      <h1 id="auth-title">Welcome back</h1>
+      <p id="auth-subtitle">Sign in to access your support workspace.</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="login-tab">Sign in</button>
+      <button class="auth-tab" id="register-tab">Employee registration</button>
+    </div>
+
+    <form id="auth-form">
+      <label id="name-field" class="hidden">Full name
+        <input name="name" minlength="2" placeholder="Enter your name">
+      </label>
+      <label>Email address
+        <input name="email" type="email" required placeholder="you@company.com">
+      </label>
+      <label>Password
+        <input name="password" type="password" required minlength="8" placeholder="Enter password">
+      </label>
+      <button class="primary-btn full-btn" id="auth-submit">Sign in</button>
+    </form>
+
+    <div class="auth-note">
+      <strong>Demo administrator account</strong>
+      <span>Email: admin@resolvedesk.com</span>
+      <span>Password: Admin@123</span>
+    </div>
+    <p id="auth-error" class="error-message"></p>
+  </div>
+  <p class="auth-footer">A central place for every IT support request.</p>
+</div>
+
+<div id="app-screen" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div><strong>ResolveDesk</strong><small>IT SERVICE MANAGEMENT</small></div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav id="navigation"></nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-chip">
+        <div class="avatar" id="user-avatar">U</div>
+        <div class="user-info">
+          <b id="user-name">User</b>
+          <small id="user-role">Employee</small>
+        </div>
+      </div>
+      <button class="logout-btn" id="logout-btn">↪ Sign out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">RESOLVEDESK / <span id="crumb">OVERVIEW</span></div>
+        <h1 id="page-title">Overview</h1>
+      </div>
+      <button class="primary-btn" id="new-ticket-btn">＋ Raise a ticket</button>
+    </header>
+
+    <section id="dashboard-view" class="view hidden">
+      <div class="welcome-row">
+        <div><h2 id="welcome-title">Welcome</h2><p id="welcome-description"></p></div>
+        <span class="live-pill"><i></i> Connected to API</span>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total tickets</span><strong id="stat-total">0</strong><small>Recorded requests</small></article>
+        <article class="stat-card"><span>Open</span><strong id="stat-open">0</strong><small>Awaiting action</small></article>
+        <article class="stat-card"><span>In progress</span><strong id="stat-progress">0</strong><small>Being investigated</small></article>
+        <article class="stat-card"><span>Resolved</span><strong id="stat-resolved">0</strong><small>Completed requests</small></article>
+        <article class="stat-card alert-stat"><span>Overdue</span><strong id="stat-overdue">0</strong><small>Past SLA deadline</small></article>
+      </div>
+
+     <div class="content-grid" id="content-grid">
+        <article class="panel">
+          <div class="panel-head"><div><h3>Tickets by status</h3><p>Current workflow distribution</p></div></div>
+          <div class="chart-wrap"><canvas id="status-chart"></canvas></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><h3>Tickets by priority</h3><p>Support request urgency</p></div></div>
+          <div class="chart-wrap"><canvas id="priority-chart"></canvas></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head"><div><h3 id="recent-heading">Recent tickets</h3><p>Latest requests in your workspace</p></div><button class="text-btn" data-go="tickets">View all →</button></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>TICKET</th><th>REQUESTER</th><th>CATEGORY</th><th>PRIORITY</th><th>STATUS</th></tr></thead><tbody id="recent-table"></tbody></table>
+        </div>
+      </article>
+    </section>
+
+    <section id="tickets-view" class="view hidden">
+      <div class="toolbar">
+        <input id="ticket-search" placeholder="Search tickets...">
+        <select id="status-filter"><option value="All">All statuses</option><option>Open</option><option>Assigned</option><option>In Progress</option><option>Escalated</option><option>Resolved</option><option>Closed</option></select>
+        <select id="priority-filter"><option value="All">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+      </div>
+      <article class="panel">
+        <div class="table-wrap">
+          <table><thead><tr><th>TICKET</th><th>REQUESTER</th><th>CATEGORY</th><th>PRIORITY</th><th>ASSIGNED TEAM</th><th>STATUS</th><th>SLA</th></tr></thead><tbody id="tickets-table"></tbody></table>
+        </div>
+      </article>
+    </section>
+
+    <section id="knowledge-view" class="view hidden">
+      <div class="welcome-row"><div><h2>Knowledge base</h2><p>Guides for common IT issues.</p></div></div>
+      <div class="toolbar"><input id="knowledge-search" placeholder="Search articles..."></div>
+      <div id="knowledge-list" class="knowledge-grid"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal hidden" id="ticket-modal">
+  <div class="modal-card">
+    <div class="modal-head"><div><h2>Raise a support ticket</h2><p>Tell the IT team what you need help with.</p></div><button class="close-btn" data-close="ticket-modal">×</button></div>
+    <form id="ticket-form">
+      <label>Issue title<input name="title" required minlength="4" maxlength="180" placeholder="Example: Unable to connect to office Wi-Fi"></label>
+      <label>Description<textarea name="description" required minlength="10" placeholder="Explain the issue and when it started."></textarea></label>
+      <div class="form-row">
+        <label>Category<select name="category"><option>Hardware</option><option>Software</option><option>Network</option><option>Access</option><option>Other</option></select></label>
+        <label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></label>
+      </div>
+      <div class="form-actions"><button type="button" class="secondary-btn" data-close="ticket-modal">Cancel</button><button class="primary-btn">Submit ticket</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="modal hidden" id="detail-modal">
+  <div class="modal-card detail-card">
+    <div class="modal-head"><div><div class="eyebrow" id="detail-id">TICKET</div><h2 id="detail-title">Ticket details</h2></div><button class="close-btn" data-close="detail-modal">×</button></div>
+    <div id="detail-content"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
